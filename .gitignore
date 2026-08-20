@@ -1,0 +1,32 @@
+﻿# Visual Studio / Rider
+.vs/
+.idea/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.rsuser
+
+# Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Logs
+*.log
+
+# Database
+*.db-shm
+*.db-wal
+
+# Generated files
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
