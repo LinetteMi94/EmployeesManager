@@ -87,6 +87,8 @@ partial class MainForm
         dataGridViewEmployees.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
         dataGridViewEmployees.Size = new System.Drawing.Size(1016, 273);
         dataGridViewEmployees.TabIndex = 1;
+        dataGridViewEmployees.CellDoubleClick += dataGridViewEmployees_CellDoubleClick;
+        dataGridViewEmployees.ColumnHeaderMouseClick += dataGridViewEmployees_ColumnHeaderMouseClick;
         // 
         // buttonEditEmployee
         // 
