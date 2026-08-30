@@ -9,7 +9,6 @@ namespace EmployeesManager;
 /// </summary>
 public partial class MainForm : Form
 {
-    //private BindingSource _bindingSource = new();
     private int _sortColumn = -1;
     private bool _ascending;
     
@@ -194,6 +193,5 @@ public partial class MainForm : Form
                 break;
         }
         dataGridViewEmployees.DataSource = employees;
-        //_bindingSource.DataSource = employees;
     }
 }
