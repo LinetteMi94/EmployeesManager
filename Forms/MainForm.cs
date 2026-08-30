@@ -1,8 +1,9 @@
 using EmployeesManager.Models;
 using System.ComponentModel;
+using System.DirectoryServices.ActiveDirectory;
 using EmployeesManager.Data;
 
-namespace EmployeesManager;
+namespace EmployeesManager.Forms;
 
 /// <summary>
 /// Главное окно приложения для управления данными сотрудников.
@@ -13,22 +14,14 @@ public partial class MainForm : Form
     private bool _ascending;
     
     //создаём список сотрудников
-    private BindingList<Employee> _employees = new BindingList<Employee>();
+    private BindingList<Employee> _employees = new ();
     public MainForm()
     {
         InitializeComponent();
-        //используем сохранённый список сотрудников для открытия формы
-        using (var db = new EmployeeContext())
-        {
-            db.Database.EnsureCreated();
-            var employees = db.Employees.ToList();
-            foreach (var employee in employees)
-            { 
-                _employees.Add(employee);
-            }
-        }
+        OpenForm();
+        
         //присваиваем названия колонкам в таблице
-        dataGridViewEmployees.DataSource = _employees;
+        dataGridViewEmployees.DataSource = _employees.Where(x => !x.IsDeleted).ToList();
         dataGridViewEmployees.Columns["FirstName"]!.HeaderText = "Имя";
         dataGridViewEmployees.Columns["MiddleName"]!.HeaderText = "Отчество";
         dataGridViewEmployees.Columns["LastName"]!.HeaderText = "Фамилия";
@@ -36,6 +29,7 @@ public partial class MainForm : Form
         dataGridViewEmployees.Columns["Department"]!.HeaderText = "Отдел";
         dataGridViewEmployees.Columns["About"]!.HeaderText = "О себе";
         dataGridViewEmployees.Columns["BirthDate"]!.HeaderText = "Дата рождения";
+        dataGridViewEmployees.Columns["IsDeleted"]!.Visible = false;
         dataGridViewEmployees.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
         dataGridViewEmployees.Cursor = Cursors.Hand;
         dataGridViewEmployees.SelectionMode =  DataGridViewSelectionMode.FullRowSelect;
@@ -53,11 +47,11 @@ public partial class MainForm : Form
             var tempEmployee = form.Employee;
             using (var db = new EmployeeContext())
             {
-                db.Employees.Add(tempEmployee);
+                _employees.Add(tempEmployee!);
+                db.Employees.Add(tempEmployee!);
                 db.SaveChanges();
             }
-            _employees.Add(tempEmployee);
-            dataGridViewEmployees.Refresh();
+            LoadEmployees();
         }
     }
 
@@ -83,7 +77,7 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Обновляет список сотрудников и отображает актуальные данные.
+    /// Удаляет выбранного сотрудника и отображает актуальные данные.
     /// </summary>
     private void buttonDeleteEmployee_Click(object sender, EventArgs e)
     {
@@ -100,13 +94,29 @@ public partial class MainForm : Form
             {
                 using (var db = new EmployeeContext())
                 {
-                    db.Employees.Remove(employee);
-                    db.SaveChanges();
+                    var employeeFromDb = db.Employees.Find(employee.Id);
+                    if (employeeFromDb != null)
+                    {
+                        employeeFromDb.IsDeleted = true;
+                        employee.IsDeleted = true;
+                        db.SaveChanges();
+                    }
                 }
-                _employees.Remove(employee);
-                dataGridViewEmployees.Refresh();
+                LoadEmployees();
             }
         }
+    }
+    
+    /// <summary>
+    /// Загружает список сотрудников из BindingList и отображает в таблице только тех сотрудников,
+    /// которые не были помечены как удалённые.
+    /// </summary>
+    private void LoadEmployees()
+    {
+        var employees =  _employees
+            .Where(e => !e.IsDeleted)
+            .ToList();
+        dataGridViewEmployees.DataSource = employees;
     }
 
     /// <summary>
@@ -136,6 +146,7 @@ public partial class MainForm : Form
         buttonViewEmployee.BackColor = Color.LightSkyBlue;
         buttonDeleteEmployee.BackColor = Color.LightSkyBlue;
         buttonEditEmployee.BackColor = Color.LightSkyBlue;
+        buttonArchive.BackColor = Color.LightSkyBlue;
     }
 
     // Обрабатывает двойной клик по ячейке таблицы.
@@ -156,7 +167,9 @@ public partial class MainForm : Form
         }
     }
 
-    // Сортирует сотрудников при нажатии на заголовок колонки
+    /// <summary>
+    /// Сортирует сотрудников при нажатии на заголовок колонки
+    /// </summary>
     private void dataGridViewEmployees_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
     {
         if (_sortColumn == e.ColumnIndex)
@@ -168,7 +181,7 @@ public partial class MainForm : Form
             _sortColumn = e.ColumnIndex;
             _ascending = true;
         }
-        var employees =  _employees.ToList();
+        var employees =  _employees.Where(x => !x.IsDeleted).ToList();
         switch (e.ColumnIndex)
         {
             case 1:
@@ -194,4 +207,28 @@ public partial class MainForm : Form
         }
         dataGridViewEmployees.DataSource = employees;
     }
+    
+    //используем сохранённый список сотрудников для открытия формы
+    private void OpenForm()
+    {
+        using var db = new EmployeeContext();
+        db.Database.EnsureCreated();
+        var employees = db.Employees.ToList();
+        foreach (var employee in employees)
+        { 
+            _employees.Add(employee);
+        }
+    }
+        
+
+    
+    /// <summary>
+    /// Открывает форму со списком удалённых сотрудников.
+    /// </summary>
+    private void buttonArchive_Click(object sender, EventArgs e)
+    {
+        ArchiveForm form = new ArchiveForm(_employees);
+        form.ShowDialog();
+        LoadEmployees();
+    } 
 }

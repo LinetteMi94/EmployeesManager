@@ -1,4 +1,4 @@
-﻿namespace EmployeesManager;
+﻿namespace EmployeesManager.Forms;
 
 partial class MainForm
 {
@@ -39,6 +39,7 @@ partial class MainForm
         buttonViewEmployee = new System.Windows.Forms.Button();
         linkLabelAbout = new System.Windows.Forms.LinkLabel();
         label1 = new System.Windows.Forms.Label();
+        buttonArchive = new System.Windows.Forms.Button();
         ((System.ComponentModel.ISupportInitialize)dataGridViewEmployees).BeginInit();
         SuspendLayout();
         // 
@@ -140,11 +141,22 @@ partial class MainForm
         label1.TabIndex = 6;
         label1.Text = "Кадровый менеджер";
         // 
+        // buttonArchive
+        // 
+        buttonArchive.Location = new System.Drawing.Point(724, 96);
+        buttonArchive.Name = "buttonArchive";
+        buttonArchive.Size = new System.Drawing.Size(169, 52);
+        buttonArchive.TabIndex = 7;
+        buttonArchive.Text = "Архив";
+        buttonArchive.UseVisualStyleBackColor = true;
+        buttonArchive.Click += buttonArchive_Click;
+        // 
         // MainForm
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(1064, 450);
+        Controls.Add(buttonArchive);
         Controls.Add(label1);
         Controls.Add(linkLabelAbout);
         Controls.Add(buttonViewEmployee);
@@ -157,6 +169,8 @@ partial class MainForm
         ((System.ComponentModel.ISupportInitialize)dataGridViewEmployees).EndInit();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.Button buttonArchive;
 
     private System.Windows.Forms.Label label1;
 

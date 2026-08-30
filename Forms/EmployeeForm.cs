@@ -1,5 +1,6 @@
-﻿namespace EmployeesManager;
-using Models;
+﻿using EmployeesManager.Models;
+
+namespace EmployeesManager.Forms;
 
 /// <summary>
 /// Представляет форму для добавления, просмотра и редактирования данных сотрудника.
@@ -63,6 +64,7 @@ public sealed partial class EmployeeForm : Form
         Employee.Department = textBoxDepartment.Text;
         Employee.About = richTextBoxAbout.Text;
         Employee.BirthDate = dateTimePickerBirthDate.Value;
+        Employee.IsDeleted = false;
         DialogResult = DialogResult.OK;
         Close();
     }

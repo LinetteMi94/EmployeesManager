@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace EmployeesManager;
+namespace EmployeesManager.Forms;
 
 sealed partial class EmployeeForm
 {
@@ -33,10 +33,9 @@ sealed partial class EmployeeForm
     {
         labelFirstName = new System.Windows.Forms.Label();
         textBoxFirstName = new System.Windows.Forms.TextBox();
-        buttonSave = new System.Windows.Forms.Button();
         labelMiddleName = new System.Windows.Forms.Label();
-        labelLastName = new System.Windows.Forms.Label();
         textBoxMiddleName = new System.Windows.Forms.TextBox();
+        labelLastName = new System.Windows.Forms.Label();
         textBoxLastName = new System.Windows.Forms.TextBox();
         labelBirthDate = new System.Windows.Forms.Label();
         dateTimePickerBirthDate = new System.Windows.Forms.DateTimePicker();
@@ -45,17 +44,32 @@ sealed partial class EmployeeForm
         labelDepartment = new System.Windows.Forms.Label();
         textBoxDepartment = new System.Windows.Forms.TextBox();
         labelAbout = new System.Windows.Forms.Label();
-        richTextBox1 = new System.Windows.Forms.RichTextBox();
         richTextBoxAbout = new System.Windows.Forms.RichTextBox();
+        buttonSave = new System.Windows.Forms.Button();
         buttonClose = new System.Windows.Forms.Button();
         SuspendLayout();
         // 
+        // labelLastName
+        // 
+        labelLastName.Location = new System.Drawing.Point(27, 21);
+        labelLastName.Name = "labelLastName";
+        labelLastName.Size = new System.Drawing.Size(157, 38);
+        labelLastName.TabIndex = 0;
+        labelLastName.Text = "Фамилия";
+        // 
+        // textBoxLastName
+        // 
+        textBoxLastName.Location = new System.Drawing.Point(204, 21);
+        textBoxLastName.Name = "textBoxLastName";
+        textBoxLastName.Size = new System.Drawing.Size(337, 27);
+        textBoxLastName.TabIndex = 1;
+        //
         // labelFirstName
         // 
         labelFirstName.Location = new System.Drawing.Point(27, 79);
         labelFirstName.Name = "labelFirstName";
         labelFirstName.Size = new System.Drawing.Size(157, 38);
-        labelFirstName.TabIndex = 0;
+        labelFirstName.TabIndex = 2;
         labelFirstName.Text = "Имя";
         // 
         // textBoxFirstName
@@ -63,33 +77,15 @@ sealed partial class EmployeeForm
         textBoxFirstName.Location = new System.Drawing.Point(204, 79);
         textBoxFirstName.Name = "textBoxFirstName";
         textBoxFirstName.Size = new System.Drawing.Size(337, 27);
-        textBoxFirstName.TabIndex = 1;
-        // 
-        // buttonSave
-        // 
-        buttonSave.Location = new System.Drawing.Point(234, 588);
-        buttonSave.Name = "buttonSave";
-        buttonSave.Size = new System.Drawing.Size(186, 49);
-        buttonSave.TabIndex = 2;
-        buttonSave.Text = "Сохранить";
-        buttonSave.UseVisualStyleBackColor = true;
-        buttonSave.Click += buttonSave_Click;
+        textBoxFirstName.TabIndex = 3;
         // 
         // labelMiddleName
         // 
         labelMiddleName.Location = new System.Drawing.Point(27, 148);
         labelMiddleName.Name = "labelMiddleName";
         labelMiddleName.Size = new System.Drawing.Size(157, 38);
-        labelMiddleName.TabIndex = 3;
+        labelMiddleName.TabIndex = 4;
         labelMiddleName.Text = "Отчество";
-        // 
-        // labelLastName
-        // 
-        labelLastName.Location = new System.Drawing.Point(27, 21);
-        labelLastName.Name = "labelLastName";
-        labelLastName.Size = new System.Drawing.Size(157, 38);
-        labelLastName.TabIndex = 4;
-        labelLastName.Text = "Фамилия";
         // 
         // textBoxMiddleName
         // 
@@ -98,19 +94,12 @@ sealed partial class EmployeeForm
         textBoxMiddleName.Size = new System.Drawing.Size(337, 27);
         textBoxMiddleName.TabIndex = 5;
         // 
-        // textBoxLastName
-        // 
-        textBoxLastName.Location = new System.Drawing.Point(204, 21);
-        textBoxLastName.Name = "textBoxLastName";
-        textBoxLastName.Size = new System.Drawing.Size(337, 27);
-        textBoxLastName.TabIndex = 6;
-        // 
         // labelBirthDate
         // 
         labelBirthDate.Location = new System.Drawing.Point(27, 210);
         labelBirthDate.Name = "labelBirthDate";
         labelBirthDate.Size = new System.Drawing.Size(157, 38);
-        labelBirthDate.TabIndex = 7;
+        labelBirthDate.TabIndex = 6;
         labelBirthDate.Text = "Дата рождения";
         // 
         // dateTimePickerBirthDate
@@ -118,14 +107,14 @@ sealed partial class EmployeeForm
         dateTimePickerBirthDate.Location = new System.Drawing.Point(204, 210);
         dateTimePickerBirthDate.Name = "dateTimePickerBirthDate";
         dateTimePickerBirthDate.Size = new System.Drawing.Size(337, 27);
-        dateTimePickerBirthDate.TabIndex = 8;
+        dateTimePickerBirthDate.TabIndex = 7;
         // 
         // labelAddress
         // 
         labelAddress.Location = new System.Drawing.Point(27, 272);
         labelAddress.Name = "labelAddress";
         labelAddress.Size = new System.Drawing.Size(157, 38);
-        labelAddress.TabIndex = 9;
+        labelAddress.TabIndex = 8;
         labelAddress.Text = "Адрес проживания";
         // 
         // textBoxAddress
@@ -133,14 +122,14 @@ sealed partial class EmployeeForm
         textBoxAddress.Location = new System.Drawing.Point(204, 272);
         textBoxAddress.Name = "textBoxAddress";
         textBoxAddress.Size = new System.Drawing.Size(337, 27);
-        textBoxAddress.TabIndex = 10;
+        textBoxAddress.TabIndex = 9;
         // 
         // labelDepartment
         // 
         labelDepartment.Location = new System.Drawing.Point(27, 338);
         labelDepartment.Name = "labelDepartment";
         labelDepartment.Size = new System.Drawing.Size(157, 38);
-        labelDepartment.TabIndex = 12;
+        labelDepartment.TabIndex = 10;
         labelDepartment.Text = "Отдел";
         // 
         // textBoxDepartment
@@ -148,30 +137,22 @@ sealed partial class EmployeeForm
         textBoxDepartment.Location = new System.Drawing.Point(204, 338);
         textBoxDepartment.Name = "textBoxDepartment";
         textBoxDepartment.Size = new System.Drawing.Size(337, 27);
-        textBoxDepartment.TabIndex = 13;
+        textBoxDepartment.TabIndex = 11;
         // 
         // labelAbout
         // 
         labelAbout.Location = new System.Drawing.Point(27, 406);
         labelAbout.Name = "labelAbout";
         labelAbout.Size = new System.Drawing.Size(157, 38);
-        labelAbout.TabIndex = 14;
+        labelAbout.TabIndex = 12;
         labelAbout.Text = "О себе";
-        // 
-        // richTextBox1
-        // 
-        richTextBox1.Location = new System.Drawing.Point(0, 0);
-        richTextBox1.Name = "richTextBox1";
-        richTextBox1.Size = new System.Drawing.Size(100, 96);
-        richTextBox1.TabIndex = 0;
-        richTextBox1.Text = "";
         // 
         // richTextBoxAbout
         // 
         richTextBoxAbout.Location = new System.Drawing.Point(208, 406);
         richTextBoxAbout.Name = "richTextBoxAbout";
         richTextBoxAbout.Size = new System.Drawing.Size(333, 155);
-        richTextBoxAbout.TabIndex = 15;
+        richTextBoxAbout.TabIndex = 13;
         richTextBoxAbout.Text = "";
         // 
         // buttonClose
@@ -179,10 +160,20 @@ sealed partial class EmployeeForm
         buttonClose.Location = new System.Drawing.Point(27, 588);
         buttonClose.Name = "buttonClose";
         buttonClose.Size = new System.Drawing.Size(186, 49);
-        buttonClose.TabIndex = 16;
+        buttonClose.TabIndex = 14;
         buttonClose.Text = "Закрыть";
         buttonClose.UseVisualStyleBackColor = true;
         buttonClose.Click += buttonClose_Click;
+        // 
+        // buttonSave
+        // 
+        buttonSave.Location = new System.Drawing.Point(234, 588);
+        buttonSave.Name = "buttonSave";
+        buttonSave.Size = new System.Drawing.Size(186, 49);
+        buttonSave.TabIndex = 15;
+        buttonSave.Text = "Сохранить";
+        buttonSave.UseVisualStyleBackColor = true;
+        buttonSave.Click += buttonSave_Click;
         // 
         // EmployeeForm
         // 
@@ -216,8 +207,6 @@ sealed partial class EmployeeForm
     private System.Windows.Forms.Button buttonClose;
 
     private System.Windows.Forms.RichTextBox richTextBoxAbout;
-
-    private System.Windows.Forms.RichTextBox richTextBox1;
 
     private System.Windows.Forms.Label labelDepartment;
     private System.Windows.Forms.TextBox textBoxDepartment;

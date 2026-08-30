@@ -1,4 +1,4 @@
-﻿namespace EmployeesManager;
+﻿namespace EmployeesManager.Forms;
 
 /// <summary>
 /// Представляет форму с информацией о приложении.

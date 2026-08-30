@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace EmployeesManager;
+namespace EmployeesManager.Forms;
 
 partial class AboutForm
 {
